@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARCUS Three.js Asset Builder</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">MARCUS Asset Builder</h1>
+    <nav class="nav-links">
+      <button id="uploadBtn" class="nav-btn" title="Ctrl+U">Upload</button>
+      <button id="runAuditBtn" class="nav-btn" title="Ctrl+R">Run Audit</button>
+      <button id="downloadBtn" class="nav-btn" title="Ctrl+S">Download</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <h2>Streamline Three.js Projects</h2>
+      <p>Upload, audit, normalize, and export your Three.js assets with zero‑config.</p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <svg viewBox="0 0 600 400" class="card-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff8a00"/>
+              <stop offset="100%" stop-color="#e52e71"/>
+            </linearGradient>
+          </defs>
+          <rect x="30" y="30" width="540" height="340" rx="20" fill="url(#grad1)" opacity="0.2"/>
+          <path d="M0 200 L600 200" stroke="#fff" stroke-width="2" opacity="0.3"/>
+          <path d="M300 0 L300 400" stroke="#fff" stroke-width="2" opacity="0.3"/>
+        </svg>
+        <h3>Upload Scripts</h3>
+        <p>Select your <code>.js</code> or <code>.mjs</code> files. The builder parses them and prepares a sandbox.</p>
+      </article>
+
+      <article class="card">
+        <svg viewBox="0 0 600 400" class="card-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00c6ff"/>
+              <stop offset="100%" stop-color="#0072ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="30" y="30" width="540" height="340" rx="20" fill="url(#grad2)" opacity="0.2"/>
+          <circle cx="300" cy="200" r="120" stroke="#fff" stroke-width="2" opacity="0.3"/>
+        </svg>
+        <h3>Run Audits</h3>
+        <p>Syntax check, TypeScript validation, CanvasTexture/DataTexture audit, and grain‑texture injection.</p>
+      </article>
+
+      <article class="card">
+        <svg viewBox="0 0 600 400" class="card-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7f00ff"/>
+              <stop offset="100%" stop-color="#e100ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="30" y="30" width="540" height="340" rx="20" fill="url(#grad3)" opacity="0.2"/>
+          <polygon points="300,80 380,320 220,320" fill="#fff" opacity="0.15"/>
+        </svg>
+        <h3>Export Bundle</h3>
+        <p>Download a ready‑to‑deploy package containing normalized HTML, CSS, and JS.</p>
+      </article>
+    </section>
+
+    <section class="log-panel hidden" id="logPanel">
+      <h3>Audit Log</h3>
+      <pre id="logOutput"></pre>
+    </section>
+  </main>
+
+  <!-- 3D Scene Background -->
+  <div id="scene"></div>
+
+  <!-- Hidden file input -->
+  <input type="file" id="fileInput" accept=".js,.mjs" multiple class="hidden">
+
+</body>
+</html>
